@@ -1,6 +1,14 @@
 import React from "react";
 
-export const TablaContactos = (contactos = []) => {
+export const TablaContactos = ({ contactos = [], dispatch }) => {
+  const handleDelete = (id) => {
+    const actionDelete = {
+      type: "delete",
+      payload: id,
+    };
+    dispatch(actionDelete);
+  };
+
   return (
     <table className="table">
       <thead>
@@ -12,17 +20,27 @@ export const TablaContactos = (contactos = []) => {
         </tr>
       </thead>
       <tbody>
-        {contactos.map((contacto) => (
-          <tr key={contacto.id}>
-            <td>{contacto.id}</td>
-            <td>{contacto.nombre}</td>
-            <td>{contacto.numero}</td>
-            <td>
-              <button className="btn btn-danger">Eliminar</button>
-            </td>
-          </tr>
-        ))}
+        {contactos.map((contacto) => {
+          const finalId = contacto.id.split("-")[0];
+          return (
+            <tr key={contacto.id}>
+              <td>{finalId}</td>
+              <td>{contacto.nombre}</td>
+              <td>{contacto.numero}</td>
+              <td>
+                <button
+                  onClick={() => handleDelete(contacto.id)}
+                  className="btn btn-danger"
+                >
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   );
 };
+
+export default TablaContactos;
